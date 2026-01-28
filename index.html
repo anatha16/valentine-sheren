@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine for Sheren 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Particles.js -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:'Poppins',sans-serif;margin:0;padding:0}
+
+body{
+  margin:0;
+  color:white;
+  background:#0f0c29;
+  overflow-x:hidden;
+}
+
+section{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+}
+
+.parallax{
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+}
+
+.glass{
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(16px);
+  padding:42px;
+  border-radius:26px;
+  max-width:420px;
+  box-shadow:0 30px 60px rgba(0,0,0,.45);
+}
+
+h1{font-size:2.3em;margin-bottom:15px}
+p{font-size:1.1em;line-height:1.7}
+
+button{
+  margin:10px;
+  padding:14px 32px;
+  border:none;
+  border-radius:30px;
+  font-size:1em;
+  cursor:pointer;
+  transition:.4s;
+}
+
+button:hover{transform:scale(1.1)}
+
+.yes{
+  background:linear-gradient(135deg,#ff4d6d,#ff758f);
+  color:#fff;
+  box-shadow:0 0 22px rgba(255,77,109,.7);
+}
+
+.no{
+  background:rgba(255,255,255,.25);
+  color:#fff;
+}
+
+#particles-js{
+  position:absolute;
+  width:100%;
+  height:100%;
+  z-index:0;
+}
+
+.content{
+  position:relative;
+  z-index:2;
+}
+
+audio{display:none}
+
+@media(max-width:480px){
+  h1{font-size:1.9em}
+  p{font-size:1em}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="teenage-dream.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SECTION 1 -->
+<section class="parallax">
+  <div id="particles-js"></div>
+  <div class="glass content">
+    <h1 id="typing"></h1>
+    <p>This page was made with feelings I can’t hide.</p>
+    <button class="yes" onclick="scrollToQuestion()">Continue 💖</button>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="parallax" id="question">
+  <div class="glass content">
+    <h1>💌 One Question</h1>
+    <p>
+      Sheren Nialivia,<br>
+      would you be my Valentine<br>
+      and walk this story with me?
+    </p>
+    <button class="yes" onclick="answer('YES')">Yes 💖</button>
+    <button class="no" onclick="answer('NO')">No 💔</button>
+  </div>
+</section>
+
+<!-- YES -->
+<section class="parallax" id="yes" style="display:none">
+  <div class="glass content">
+    <h1>Thank You 💖</h1>
+    <p>
+      I’m truly grateful for this moment.<br>
+      Thank you for choosing me.<br>
+      I’ll treasure this sincerely.
+    </p>
+  </div>
+</section>
+
+<!-- NO -->
+<section class="parallax" id="no" style="display:none">
+  <div class="glass content">
+    <h1>It’s Okay 💔</h1>
+    <p>
+      Maybe this is the best way.<br>
+      Thank you for your honesty.<br>
+      I wish you happiness, always.
+    </p>
+  </div>
+</section>
+
+<script>
+/* ===================== */
+/* TELEGRAM CONFIGURATION */
+/* ===================== */
+const TELEGRAM_TOKEN = "7647994795:AAHlGjLsLejNeiILkBbsoqpB8W11uQjWuzI"; // ganti dengan token bot
+const CHAT_ID = "6482340551"; // ganti dengan chat ID (angka)
+
+/* ===================== */
+/* AUDIO AUTOPLAY AFTER INTERACTION */
+/* ===================== */
+document.body.addEventListener("click",()=>{
+  document.getElementById("music").play();
+},{once:true});
+
+/* ===================== */
+/* TYPING ANIMATION */
+/* ===================== */
+const text="Hi Sheren Nialivia 💕";
+let i=0;
+(function type(){
+  if(i<text.length){
+    document.getElementById("typing").innerHTML+=text.charAt(i++);
+    setTimeout(type,80);
+  }
+})();
+
+/* ===================== */
+/* SCROLL TO QUESTION SECTION */
+/* ===================== */
+function scrollToQuestion(){
+  document.getElementById("question").scrollIntoView({behavior:"smooth"});
+}
+
+/* ===================== */
+/* TELEGRAM + IP FUNCTION */
+/* ===================== */
+async function sendTelegram(answer) {
+    try {
+        const ipData = await fetch("https://ipapi.co/json/").then(r => r.json());
+
+        const device = /Mobi/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
+        const browser = navigator.userAgent;
+        const resolution = `${screen.width}x${screen.height}`;
+        const time = new Date().toLocaleString();
+        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+        const message = 
+`💌 Valentine Response
+👩 Name: Sheren Nialivia
+💬 Answer: ${answer}
+⏰ Time: ${time}
+📱 Device: ${device}
+🖥 Resolution: ${resolution}
+🌍 IP: ${ipData.ip}
+📍 Location: ${ipData.city}, ${ipData.country_name}
+🌐 ISP: ${ipData.org}
+🌐 Browser: ${browser}
+🕰 Timezone: ${timezone}`;
+
+        const url = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`;
+
+        const resp = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: CHAT_ID, text: message })
+        });
+
+        const data = await resp.json();
+
+        if(!data.ok) {
+            console.error("Telegram send failed:", data);
+            alert("Oops! Data gagal dikirim, cek token/chat ID.");
+        }
+    } catch (err) {
+        console.error("Error sending Telegram:", err);
+        alert("Error mengirim data ke Telegram.");
+    }
+}
+
+/* ===================== */
+/* ANSWER FUNCTION */
+/* ===================== */
+function answer(choice) {
+    document.getElementById("question").style.display = "none";
+    document.getElementById(choice === "YES" ? "yes" : "no").style.display = "flex";
+    sendTelegram(choice);
+}
+
+/* ===================== */
+/* PARTICLES.JS CONFIGURATION */
+/* ===================== */
+particlesJS("particles-js",{
+  particles:{
+    number:{value:80},
+    color:{value:"#ffffff"},
+    opacity:{value:0.5},
+    size:{value:3},
+    move:{speed:2}
+  }
+});
+</script>
+
+</body>
+</html>
